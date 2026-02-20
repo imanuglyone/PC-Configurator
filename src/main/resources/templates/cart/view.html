@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Корзина</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="message success" th:if="${success}" th:text="${success}"></div>
+  <div class="message error" th:if="${error}" th:text="${error}"></div>
+
+  <div class="card">
+    <h1>Корзина</h1>
+    <a class="btn secondary" th:href="@{/components}">Вернуться в каталог</a>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <thead>
+      <tr>
+        <th>Категория</th>
+        <th>Компонент</th>
+        <th>Цена</th>
+        <th>Количество</th>
+        <th>Сумма</th>
+        <th>Действия</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:if="${#lists.isEmpty(items)}"><td colspan="6">Корзина пуста</td></tr>
+      <tr th:each="item : ${items}">
+        <td th:text="${item.category}"></td>
+        <td th:text="${item.componentName}"></td>
+        <td th:text="${@money.rub(item.unitPrice)}"></td>
+        <td>
+          <form class="inline" th:action="@{/cart/items/{componentId}/qty(componentId=${item.componentId})}" method="post">
+            <input type="number" name="qty" min="1" th:value="${item.qty}" style="width:90px; display:inline-block;">
+            <button type="submit" class="btn secondary">Обновить</button>
+          </form>
+        </td>
+        <td th:text="${@money.rub(item.lineTotal)}"></td>
+        <td>
+          <form class="inline" th:action="@{/cart/items/{componentId}/remove(componentId=${item.componentId})}" method="post">
+            <button type="submit" class="btn danger">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    <p><strong>Итого:</strong> <span th:text="${@money.rub(totalPrice)}">0 ₽</span></p>
+  </div>
+
+  <div class="card" th:if="${!#lists.isEmpty(items)}">
+    <h2>Оформить как сборку</h2>
+    <form th:action="@{/cart/checkout}" th:object="${checkoutForm}" method="post">
+      <label>Название сборки</label>
+      <input type="text" th:field="*{name}" required>
+      <div class="message error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+      <label>Описание</label>
+      <textarea th:field="*{description}" rows="4"></textarea>
+      <div class="message error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+
+      <button type="submit">Создать сборку из корзины</button>
+    </form>
+
+    <form th:action="@{/cart/clear}" method="post" style="margin-top: 10px;">
+      <button type="submit" class="btn danger">Очистить корзину</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

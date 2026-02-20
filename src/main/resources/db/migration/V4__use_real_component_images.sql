@@ -1,0 +1,22 @@
+-- Switch seeded components to real local images copied from /Cards
+UPDATE components SET image_url = '/images/components/cpu-amd-ryzen-5-5600x.webp' WHERE id = 1;
+UPDATE components SET image_url = '/images/components/cpu-intel-core-i5-12400f.webp' WHERE id = 2;
+UPDATE components SET image_url = '/images/components/cpu-amd-ryzen-7-7800x3d.webp' WHERE id = 3;
+UPDATE components SET image_url = '/images/components/mb-msi-b550-tomahawk.webp' WHERE id = 4;
+UPDATE components SET image_url = '/images/components/mb-asus-prime-b660m-a.webp' WHERE id = 5;
+UPDATE components SET image_url = '/images/components/mb-gigabyte-x670-aorus-elite.webp' WHERE id = 6;
+UPDATE components SET image_url = '/images/components/ram-kingston-fury-beast-16gb.webp' WHERE id = 7;
+UPDATE components SET image_url = '/images/components/ram-corsair-vengeance-lpx-32gb.jpg' WHERE id = 8;
+UPDATE components SET image_url = '/images/components/ram-gskill-trident-z5-32gb.webp' WHERE id = 9;
+UPDATE components SET image_url = '/images/components/gpu-nvidia-rtx-3060.webp' WHERE id = 10;
+UPDATE components SET image_url = '/images/components/gpu-amd-rx-7900-xt.webp' WHERE id = 11;
+UPDATE components SET image_url = '/images/components/psu-corsair-cx650m.webp' WHERE id = 12;
+UPDATE components SET image_url = '/images/components/psu-seasonic-focus-gx-850.jpg' WHERE id = 13;
+UPDATE components SET image_url = '/images/components/case-nzxt-h510.webp' WHERE id = 14;
+UPDATE components SET image_url = '/images/components/case-coolermaster-nr200.webp' WHERE id = 15;
+UPDATE components SET image_url = '/images/components/storage-samsung-970-evo-plus.webp' WHERE id = 16;
+UPDATE components SET image_url = '/images/components/storage-wd-blue-1tb-hdd.webp' WHERE id = 17;
+UPDATE components SET image_url = '/images/components/storage-kingston-nv2-2tb.webp' WHERE id = 18;
+UPDATE components SET image_url = '/images/components/storage-crucial-mx500-1tb.webp' WHERE id = 19;
+UPDATE components SET image_url = '/images/components/psu-bequiet-pure-power-12m-750w.jpg' WHERE id = 20;
+UPDATE components SET image_url = '/images/components/psu-thermaltake-toughpower-gf3-1000w.jpg' WHERE id = 21;

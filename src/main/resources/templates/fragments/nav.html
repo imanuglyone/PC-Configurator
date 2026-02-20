@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="nav">
+  <a class="nav-brand" th:href="@{/components}">PC Configurator</a>
+  <a class="nav-link" th:href="@{/components}">Каталог</a>
+  <a class="nav-link" th:href="@{/builds}" sec:authorize="isAuthenticated()">Мои сборки</a>
+  <a class="nav-link" th:href="@{/compare}" sec:authorize="isAuthenticated()">Сравнение</a>
+  <a class="nav-link" th:href="@{/cart}" sec:authorize="isAuthenticated()">
+    Корзина
+    <span th:if="${cartCount != null}" th:text="${'(' + cartCount + ')'}"></span>
+  </a>
+  <a class="nav-link" th:href="@{/profile}" sec:authorize="isAuthenticated()">Личный кабинет</a>
+  <a class="nav-link" th:href="@{/profile/logs}" sec:authorize="isAuthenticated()">Мои логи</a>
+  <a class="nav-link" th:href="@{/admin/components}" sec:authorize="hasRole('ADMIN')">Админ: компоненты</a>
+  <a class="nav-link" th:href="@{/admin/rules}" sec:authorize="hasRole('ADMIN')">Админ: правила</a>
+  <a class="nav-link" th:href="@{/admin/logs}" sec:authorize="hasRole('ADMIN')">Админ: логи</a>
+  <button id="theme-toggle" type="button" class="btn secondary nav-theme-toggle" title="Переключить тему">
+    Тема
+  </button>
+  <span class="nav-user" sec:authorize="isAuthenticated()" th:text="${#authentication.name}">user</span>
+  <a class="nav-link" th:href="@{/login}" sec:authorize="!isAuthenticated()">Вход</a>
+  <a class="nav-link" th:href="@{/register}" sec:authorize="!isAuthenticated()">Регистрация</a>
+  <form class="inline" th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+    <button type="submit" class="btn secondary">Выход</button>
+  </form>
+  <script th:src="@{/js/ui-enhancements.js}"></script>
+</nav>
+</body>
+</html>

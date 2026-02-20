@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Сравнение сборок</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1>Сравнение сборок</h1>
+    <form th:action="@{/compare}" method="get">
+      <label>Выберите от 2 до 4 сборок</label>
+      <div class="grid">
+        <label th:each="b : ${availableBuilds}">
+          <input type="checkbox" name="ids" th:value="${b.id}" style="width:auto; margin-right:6px;"
+                 th:checked="${selectedIds != null and #lists.contains(selectedIds, b.id)}">
+          <span th:text="${b.name + ' (#' + b.id + ')'}"></span>
+        </label>
+      </div>
+
+      <label>Профиль сравнения</label>
+      <select name="profile">
+        <option th:each="p : ${profiles}"
+                th:value="${p}"
+                th:text="${p.name() == 'BUDGET' ? 'BUDGET (минимальная цена)' :
+                         (p.name() == 'PERFORMANCE' ? 'PERFORMANCE (макс. производительность)' :
+                         (p.name() == 'VALUE' ? 'VALUE (лучшая цена/качество)' :
+                         'EFFICIENCY (макс. производительность на ватт)'))}"
+                th:selected="${p == selectedProfile}"></option>
+      </select>
+      <button type="submit">Сравнить</button>
+    </form>
+    <div class="message error" th:if="${compareError}" th:text="${compareError}"></div>
+  </div>
+
+  <div class="card" th:if="${result != null}">
+    <h2>Результат</h2>
+    <p><strong>ID победителя:</strong> <span th:text="${result.winnerBuildId}"></span></p>
+    <table class="table">
+      <thead>
+      <tr>
+        <th>Метрика</th>
+        <th th:each="b : ${result.builds}" th:text="${b.name + ' (#' + b.id + ')'}"></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="row : ${result.tableRows}">
+        <td th:text="${row.metric}"></td>
+        <td th:each="b : ${result.builds}" th:text="${row.values[b.id]}"></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <h3>Комментарий</h3>
+    <ul>
+      <li th:each="n : ${result.notes}" th:text="${n}"></li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

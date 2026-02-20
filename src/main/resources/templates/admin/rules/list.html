@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Админ - правила совместимости</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1>Админ: Правила совместимости</h1>
+    <a class="btn" th:href="@{/admin/rules/new}">Создать правило</a>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <thead>
+      <tr><th>ID</th><th>Тип</th><th>Левое условие</th><th>Правое условие</th><th>Серьезность</th><th>Сообщение</th></tr>
+      </thead>
+      <tbody>
+      <tr th:each="r : ${rules}">
+        <td th:text="${r.id}"></td>
+        <td th:text="${r.ruleType}"></td>
+        <td th:text="${r.leftKey + '=' + r.leftValue}"></td>
+        <td th:text="${r.rightKey + '=' + r.rightValue}"></td>
+        <td th:text="${r.severity}"></td>
+        <td th:text="${r.message}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

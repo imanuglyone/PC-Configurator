@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Создание правила</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card" style="max-width:760px;">
+    <h1>Создание правила совместимости</h1>
+    <form th:action="@{/admin/rules/new}" th:object="${ruleForm}" method="post">
+      <label>Тип правила</label>
+      <input type="text" th:field="*{ruleType}" required>
+
+      <label>Левый ключ</label>
+      <input type="text" th:field="*{leftKey}" required>
+
+      <label>Левое значение</label>
+      <input type="text" th:field="*{leftValue}" required>
+
+      <label>Правый ключ</label>
+      <input type="text" th:field="*{rightKey}" required>
+
+      <label>Правое значение</label>
+      <input type="text" th:field="*{rightValue}" required>
+
+      <label>Сообщение</label>
+      <textarea rows="3" th:field="*{message}" required></textarea>
+
+      <label>Серьезность</label>
+      <select th:field="*{severity}">
+        <option th:each="s : ${severities}" th:value="${s}" th:text="${s}"></option>
+      </select>
+
+      <button type="submit">Сохранить правило</button>
+      <a class="btn secondary" th:href="@{/admin/rules}">Отмена</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

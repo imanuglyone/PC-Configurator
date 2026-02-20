@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Форма компонента</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card" style="max-width:760px;">
+    <h1 th:text="${editMode} ? 'Редактирование компонента' : 'Создание компонента'"></h1>
+
+    <form th:action="${editMode} ? @{/admin/components/{id}/edit(id=${componentId})} : @{/admin/components/new}"
+          th:object="${componentForm}" method="post">
+      <label>Категория</label>
+      <select th:field="*{category}" required>
+        <option value="">Выберите...</option>
+        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option>
+      </select>
+
+      <label>Вендор</label>
+      <input type="text" th:field="*{vendor}" required>
+      <div class="message error" th:if="${#fields.hasErrors('vendor')}" th:errors="*{vendor}"></div>
+
+      <label>Модель</label>
+      <input type="text" th:field="*{model}" required>
+      <div class="message error" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></div>
+
+      <label>Цена, ₽</label>
+      <input type="number" step="0.01" min="0" th:field="*{price}" required>
+      <div class="message error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+
+      <label>Ссылка на изображение</label>
+      <input type="text" th:field="*{imageUrl}">
+
+      <label>Характеристики (key=value по одной строке)</label>
+      <textarea rows="10" th:field="*{specsInput}" placeholder="socket=AM4&#10;tdp=65"></textarea>
+
+      <label>
+        <input type="checkbox" th:field="*{active}" style="width:auto; margin-right:8px;"> Активен
+      </label>
+
+      <button type="submit">Сохранить</button>
+      <a class="btn secondary" th:href="@{/admin/components}">Отмена</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

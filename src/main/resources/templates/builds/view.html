@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${build.name}">Сборка</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="message success" th:if="${success}" th:text="${success}"></div>
+  <div class="message error" th:if="${error}" th:text="${error}"></div>
+  <div class="card">
+    <h1 th:text="${build.name}">Сборка</h1>
+    <p th:text="${build.description}"></p>
+    <a class="btn secondary" th:href="@{/builds/{id}/edit(id=${build.id})}">Редактировать сборку</a>
+    <a class="btn" th:href="@{/builds/{id}/preview(id=${build.id})}">3D-превью</a>
+  </div>
+
+  <div class="card">
+    <h2>Компоненты</h2>
+    <table class="table">
+      <thead>
+      <tr><th>Категория</th><th>Компонент</th><th>Кол-во</th></tr>
+      </thead>
+      <tbody>
+      <tr th:if="${#lists.isEmpty(build.items)}"><td colspan="3">Компоненты пока не добавлены</td></tr>
+      <tr th:each="item : ${build.items}">
+        <td th:text="${item.category.name}">CPU</td>
+        <td th:text="${item.component.vendor + ' ' + item.component.model}">Name</td>
+        <td th:text="${item.qty}">1</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Метрики</h2>
+    <table class="table">
+      <tbody>
+      <tr><th>Общая цена</th><td th:text="${build.metrics != null ? @money.rub(build.metrics.totalPrice) : '0 ₽'}"></td></tr>
+      <tr><th>Потребление (Вт)</th><td th:text="${build.metrics != null ? build.metrics.totalPower : '0'}"></td></tr>
+      <tr><th>Performance score</th><td th:text="${build.metrics != null ? build.metrics.performanceScore : '0'}"></td></tr>
+      <tr><th>Производительность/цена</th><td th:text="${build.metrics != null ? @money.perRub(build.metrics.perfPerPrice) : '0,000 балл/₽'}"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Совместимость</h2>
+    <p>
+      Статус:
+      <span class="badge" th:classappend="${compatibility.compatible} ? 'ok' : 'error'"
+            th:text="${compatibility.compatible} ? 'Совместима' : 'Есть ошибки'"></span>
+    </p>
+
+    <div th:if="${#lists.isEmpty(compatibility.issues)}" class="message success">Проблем совместимости не найдено.</div>
+    <div th:each="issue : ${compatibility.issues}" class="issue"
+         th:classappend="${issue.severity.name() == 'ERROR'} ? 'error' : 'warning'">
+      <strong th:text="${issue.code}">CODE</strong>
+      <div th:text="${issue.message}">Message</div>
+      <small th:text="${issue.details}">Details</small>
+    </div>
+
+    <h3>Рекомендации</h3>
+    <ul>
+      <li th:if="${#lists.isEmpty(compatibility.recommendations)}">Рекомендаций нет</li>
+      <li th:each="rec : ${compatibility.recommendations}" th:text="${rec}">Recommendation</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

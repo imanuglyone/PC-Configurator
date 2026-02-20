@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6a2b8f"/>
+      <stop offset="100%" stop-color="#1b2433"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="540" fill="url(#g)"/>
+  <rect x="28" y="28" width="844" height="484" rx="18" fill="none" stroke="#cf8bff" stroke-width="4"/>
+  <text x="48" y="92" fill="#f5f7ff" font-size="38" font-family="Segoe UI, Arial, sans-serif" font-weight="700">AMD Ryzen 7 7800X3D</text>
+  <text x="48" y="136" fill="#c8d2ea" font-size="24" font-family="Segoe UI, Arial, sans-serif">CPU</text>
+  <circle cx="780" cy="120" r="64" fill="#cf8bff" opacity="0.85"/>
+  <circle cx="805" cy="145" r="32" fill="#ffffff" opacity="0.25"/>
+  <rect x="48" y="392" width="250" height="72" rx="12" fill="#ffffff" opacity="0.12"/>
+  <text x="66" y="436" fill="#ffffff" font-size="24" font-family="Segoe UI, Arial, sans-serif" font-weight="600">PC Configurator</text>
+</svg>

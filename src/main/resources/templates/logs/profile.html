@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Мои логи аудита</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1>Мои записи аудита (последние 100)</h1>
+    <table class="table">
+      <thead>
+      <tr><th>Время</th><th>Действие</th><th>Сущность</th><th>ID</th><th>Детали</th></tr>
+      </thead>
+      <tbody>
+      <tr th:if="${#lists.isEmpty(logs)}"><td colspan="5">Логи отсутствуют</td></tr>
+      <tr th:each="l : ${logs}">
+        <td th:text="${#temporals.format(l.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+        <td th:text="${l.action}"></td>
+        <td th:text="${l.entityType}"></td>
+        <td th:text="${l.entityId}"></td>
+        <td th:text="${l.details}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

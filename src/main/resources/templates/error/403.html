@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>403 - Доступ запрещен</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1>403 - Доступ запрещен</h1>
+    <p th:text="${message}">У вас недостаточно прав.</p>
+    <a class="btn" th:href="@{/components}">Вернуться в каталог</a>
+  </div>
+</div>
+</body>
+</html>

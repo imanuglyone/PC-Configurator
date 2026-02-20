@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация - PC Configurator</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card" style="max-width: 520px; margin: 40px auto;">
+    <h1>Регистрация</h1>
+    <form th:action="@{/register}" th:object="${registerForm}" method="post">
+      <label>Email</label>
+      <input type="email" th:field="*{email}" required>
+      <div class="message error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+      <label>Пароль</label>
+      <input type="password" th:field="*{password}" required>
+      <div class="message error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+      <button type="submit">Создать аккаунт</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

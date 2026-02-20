@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Редактирование сборки</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1 th:text="${'Редактирование: ' + build.name}">Редактирование сборки</h1>
+    <a class="btn secondary" th:href="@{/builds/{id}(id=${build.id})}">Назад к сборке</a>
+  </div>
+
+  <div class="message error" th:if="${error}" th:text="${error}"></div>
+
+  <div class="card">
+    <h2>Текущие компоненты</h2>
+    <table class="table">
+      <thead>
+      <tr><th>Категория</th><th>Компонент</th><th>Кол-во</th><th>Действия</th></tr>
+      </thead>
+      <tbody>
+      <tr th:if="${#lists.isEmpty(build.items)}"><td colspan="4">Список пуст</td></tr>
+      <tr th:each="item : ${build.items}">
+        <td th:text="${item.category.name}">CPU</td>
+        <td th:text="${item.component.vendor + ' ' + item.component.model}"></td>
+        <td>
+          <form class="inline" th:action="@{/builds/{id}/items/{itemId}/qty(id=${build.id}, itemId=${item.id})}" method="post">
+            <input type="number" name="qty" min="1" th:value="${item.qty}" style="width:90px; display:inline-block;">
+            <button type="submit" class="btn secondary">Обновить</button>
+          </form>
+        </td>
+        <td>
+          <form class="inline" th:action="@{/builds/{id}/items/{itemId}/delete(id=${build.id}, itemId=${item.id})}" method="post">
+            <button type="submit" class="btn danger">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Добавить компонент</h2>
+    <form th:action="@{/builds/{id}/edit(id=${build.id})}" method="get">
+      <label>Категория</label>
+      <select name="category" onchange="this.form.submit()">
+        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}" th:selected="${selectedCategory == cat}"></option>
+      </select>
+    </form>
+
+    <form th:action="@{/builds/{id}/items(id=${build.id})}" th:object="${itemForm}" method="post">
+      <label>Компонент</label>
+      <select th:field="*{componentId}" required>
+        <option value="">Выберите...</option>
+        <option th:each="component : ${components}" th:value="${component.id}"
+                th:text="${component.vendor + ' ' + component.model + ' | ' + @money.rub(component.price)}"></option>
+      </select>
+
+      <label>Количество</label>
+      <input type="number" min="1" th:field="*{qty}" value="1" required>
+
+      <button type="submit">Добавить</button>
+    </form>
+
+    <p class="muted">Ограничения: по одной позиции для CPU/GPU/MOTHERBOARD/PSU/CASE, несколько позиций для RAM/STORAGE.</p>
+  </div>
+</div>
+</body>
+</html>

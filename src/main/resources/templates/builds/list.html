@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Мои сборки</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="message success" th:if="${success}" th:text="${success}"></div>
+  <div class="card">
+    <h1>Мои сборки</h1>
+    <a class="btn" th:href="@{/builds/new}">Создать новую сборку</a>
+    <a class="btn secondary" th:href="@{/cart}">Открыть корзину</a>
+  </div>
+
+  <div class="card" th:if="${!#lists.isEmpty(builds)}">
+    <h2>Быстрое сравнение</h2>
+    <form th:action="@{/compare}" method="get">
+      <div class="grid">
+        <label th:each="build : ${builds}">
+          <input type="checkbox" name="ids" th:value="${build.id}" style="width:auto; margin-right:6px;">
+          <span th:text="${build.name + ' (#' + build.id + ')'}"></span>
+        </label>
+      </div>
+      <label>Профиль сравнения</label>
+      <select name="profile">
+        <option value="BUDGET">BUDGET (минимальная цена)</option>
+        <option value="PERFORMANCE">PERFORMANCE (макс. производительность)</option>
+        <option value="VALUE" selected>VALUE (лучшая цена/качество)</option>
+        <option value="EFFICIENCY">EFFICIENCY (производительность на ватт)</option>
+      </select>
+      <button type="submit">Сравнить выбранные</button>
+    </form>
+  </div>
+
+  <div class="grid">
+    <div class="card" th:if="${#lists.isEmpty(builds)}">
+      <h3>Пока нет сборок</h3>
+      <p class="muted">Создайте первую сборку или соберите корзину и оформите её как сборку.</p>
+    </div>
+
+    <div class="card" th:each="build : ${builds}">
+      <h3 th:text="${build.name}">Название сборки</h3>
+      <p th:text="${build.description}">Описание сборки</p>
+      <p class="muted">Обновлено: <span th:text="${#temporals.format(build.updatedAt, 'yyyy-MM-dd HH:mm')}"></span></p>
+      <p><strong>Цена:</strong>
+        <span th:text="${build.metrics != null ? @money.rub(build.metrics.totalPrice) : 'нет данных'}"></span>
+      </p>
+      <a class="btn" th:href="@{/builds/{id}(id=${build.id})}">Открыть</a>
+      <a class="btn secondary" th:href="@{/builds/{id}/edit(id=${build.id})}">Редактировать</a>
+      <a class="btn secondary" th:href="@{/builds/{id}/preview(id=${build.id})}">3D-превью</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

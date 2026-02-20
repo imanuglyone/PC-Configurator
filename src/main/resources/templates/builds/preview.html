@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${'3D-превью: ' + build.name}">3D-превью</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1 th:text="${'3D-превью сборки: ' + build.name}">3D-превью сборки</h1>
+    <p class="muted">Поверните модель мышью, колесом изменяйте масштаб. Переключайте режимы ниже.</p>
+    <a class="btn secondary" th:href="@{/builds/{id}(id=${build.id})}">Назад к сборке</a>
+  </div>
+
+  <div class="preview-layout">
+    <aside class="card preview-sidebar">
+      <h2>Компоненты</h2>
+      <ul id="preview-components">
+        <li>Загрузка...</li>
+      </ul>
+
+      <h2>Легенда</h2>
+      <div id="preview-legend" class="preview-legend">
+        <div class="muted">Подготовка...</div>
+      </div>
+
+      <h2>Совместимость</h2>
+      <p class="muted preview-hint">Нажмите на предупреждение, чтобы сфокусироваться на проблемной зоне.</p>
+      <div id="preview-compatibility" class="message success">Проверка...</div>
+      <div id="preview-issues"></div>
+    </aside>
+
+    <section class="card preview-scene-wrap">
+      <div class="preview-toolbar">
+        <button id="cam-outside" type="button" class="btn secondary preview-tool-btn">Камера: снаружи</button>
+        <button id="cam-inside" type="button" class="btn secondary preview-tool-btn">Камера: внутри</button>
+        <button id="cam-top" type="button" class="btn secondary preview-tool-btn">Камера: сверху</button>
+        <button id="toggle-exploded" type="button" class="btn secondary preview-tool-btn">Exploded view: выкл</button>
+        <button id="toggle-assembly" type="button" class="btn secondary preview-tool-btn">Анимация сборки: выкл</button>
+      </div>
+      <div id="preview-scene" class="preview-scene"></div>
+      <div id="preview-error" class="message error" style="display:none;"></div>
+    </section>
+  </div>
+</div>
+
+<script th:inline="javascript">
+  window.PC_PREVIEW = { buildId: [[${build.id}]] };
+</script>
+<script type="module" th:src="@{/js/pc-preview.js}"></script>
+</body>
+</html>

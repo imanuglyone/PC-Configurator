@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Создание сборки</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card" style="max-width:600px;">
+    <h1>Новая сборка</h1>
+    <form th:action="@{/builds/new}" th:object="${buildForm}" method="post">
+      <label>Название</label>
+      <input type="text" th:field="*{name}" required>
+      <div class="message error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+      <label>Описание</label>
+      <textarea th:field="*{description}" rows="4"></textarea>
+      <div class="message error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+
+      <button type="submit">Создать сборку</button>
+      <a class="btn secondary" th:href="@{/cart}">Или собрать из корзины</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог компонентов - PC Configurator</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="message success" th:if="${success}" th:text="${success}"></div>
+  <div class="message error" th:if="${error}" th:text="${error}"></div>
+
+  <div class="card">
+    <h1>Каталог компонентов</h1>
+    <div sec:authorize="isAuthenticated()" style="margin-bottom: 12px;">
+      <a class="btn" th:href="@{/builds/new}">Создать свою сборку</a>
+      <a class="btn secondary" th:href="@{/cart}">Перейти в корзину</a>
+    </div>
+
+    <form th:action="@{/components}" method="get" class="grid" style="align-items:end;">
+      <div>
+        <label>Категория</label>
+        <select name="category">
+          <option value="">Все</option>
+          <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}" th:selected="${selectedCategory == cat}"></option>
+        </select>
+      </div>
+      <div>
+        <label>Поиск по вендору/модели</label>
+        <input type="text" name="q" th:value="${query}" placeholder="например Ryzen, ASUS, RTX">
+      </div>
+      <div>
+        <button type="submit">Найти</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid">
+    <div class="card" th:each="component : ${components}">
+      <img class="component-thumb"
+           th:src="${component.imageUrl != null and !component.imageUrl.isBlank() ? component.imageUrl : '/images/components/placeholder.svg'}"
+           alt="Изображение компонента">
+      <h3 th:text="${component.vendor + ' ' + component.model}">Компонент</h3>
+      <p><span class="badge" th:text="${component.category.name}">CPU</span></p>
+      <p><strong th:text="${@money.rub(component.price)}">0 ₽</strong></p>
+      <p class="muted" th:if="${!component.active}">Неактивен</p>
+      <a class="btn" th:href="@{/components/{id}(id=${component.id})}">Открыть</a>
+
+      <form th:action="@{/cart/add}" method="post" sec:authorize="isAuthenticated()" style="margin-top: 10px;">
+        <input type="hidden" name="componentId" th:value="${component.id}">
+        <input type="hidden" name="qty" value="1">
+        <input type="hidden" name="redirect" th:value="@{/components}">
+        <button class="btn secondary" type="submit">В корзину</button>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

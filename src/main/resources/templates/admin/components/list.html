@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Админ - компоненты</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<div class="container">
+  <div class="card">
+    <h1>Админ: Компоненты</h1>
+    <a class="btn" th:href="@{/admin/components/new}">Создать компонент</a>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <thead>
+      <tr><th>ID</th><th>Категория</th><th>Вендор</th><th>Модель</th><th>Цена</th><th>Статус</th><th>Действия</th></tr>
+      </thead>
+      <tbody>
+      <tr th:each="c : ${components}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.category.name}"></td>
+        <td th:text="${c.vendor}"></td>
+        <td th:text="${c.model}"></td>
+        <td th:text="${@money.rub(c.price)}"></td>
+        <td th:text="${c.active ? 'АКТИВЕН' : 'НЕАКТИВЕН'}"></td>
+        <td>
+          <a class="btn secondary" th:href="@{/admin/components/{id}/edit(id=${c.id})}">Редактировать</a>
+          <form class="inline" th:if="${c.active}" th:action="@{/admin/components/{id}/deactivate(id=${c.id})}" method="post">
+            <button class="btn danger" type="submit">Деактивировать</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
